@@ -506,3 +506,23 @@ body { overflow-wrap: break-word; }
 img, iframe, video, svg, input, textarea, select { max-width: 100%; }
 .email-link { max-width: 100%; }
 .email-link span { min-width: 0; overflow-wrap: anywhere; }
+
+/* Films page: "Scroll for more films" hint (added by main.js). */
+.scroll-hint {
+  position: fixed; left: 50%; bottom: 24px; z-index: 40;
+  transform: translate(-50%, 12px); opacity: 0;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--yellow); color: var(--navy);
+  border: 0; border-radius: 999px; padding: 10px 20px;
+  font: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  box-shadow: var(--shadow-button); cursor: pointer;
+  transition: opacity 0.35s, transform 0.35s;
+  pointer-events: none;
+}
+.scroll-hint.is-shown { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.scroll-hint svg { width: 18px; height: 18px; animation: hint-bob 1.4s ease-in-out infinite; }
+@keyframes hint-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint { transition: none; }
+  .scroll-hint svg { animation: none; }
+}

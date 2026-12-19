@@ -50,6 +50,35 @@
     else if (wide.addListener) wide.addListener(layoutFilms);
   }
 
+  // FILMS: "Scroll for more films" hint. Shows after 3 seconds if the visitor
+  // hasn't scrolled and some films are still below the screen; goes away for
+  // good once they scroll. Pressing it scrolls down one screen.
+  if (films) {
+    var hint = null, scrolled = false;
+    var removeHint = function () {
+      scrolled = true;
+      if (hint) { hint.classList.remove('is-shown'); setTimeout(function () { if (hint && hint.parentNode) hint.parentNode.removeChild(hint); }, 400); }
+      window.removeEventListener('scroll', onScroll);
+    };
+    var onScroll = function () { if (window.scrollY > 10) removeHint(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    setTimeout(function () {
+      if (scrolled || window.scrollY > 10) return;
+      var last = films.getBoundingClientRect().bottom;
+      if (last <= window.innerHeight) return;
+      hint = document.createElement('button');
+      hint.type = 'button';
+      hint.className = 'scroll-hint';
+      hint.innerHTML = 'Scroll for more films <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>';
+      hint.addEventListener('click', function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: reduce ? 'auto' : 'smooth' });
+      });
+      document.body.appendChild(hint);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (hint) hint.classList.add('is-shown'); }); });
+    }, 3000);
+  }
+
   // FORM SERVICE PLACEHOLDER
   // Forms marked data-service="pending" are not connected to any email or
   // mailing-list service yet. Until one is picked, stop the submit and say so,
