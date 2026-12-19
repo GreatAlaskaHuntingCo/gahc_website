@@ -29,6 +29,8 @@ videos). Each film is one `<article class="film-card">` block in
 `films/index.html`, marked with a `<!-- FILM: ... -->` comment.
 
 1. Copy one whole FILM block and paste it at the top of the list (newest first).
+   On wider screens the films sit in two independent columns (left, right,
+   left, right), so nothing else needs adjusting when you add one.
 2. Change the video ID in all three places. The ID is the part after
    `watch?v=` in the YouTube address, for example `h_E8lADbbpo`.
 3. Change the title, length, date and description.

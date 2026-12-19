@@ -26,6 +26,30 @@
     });
   }
 
+  // FILMS: two independent columns on wider screens (see style.css).
+  // Cards go left, right, left, right in page order; on phones they go back
+  // to one column. Works for any number of films.
+  var films = document.querySelector('.films');
+  if (films) {
+    var cards = Array.prototype.slice.call(films.querySelectorAll('.film-card'));
+    var wide = window.matchMedia('(min-width: 992px)');
+    var layoutFilms = function () {
+      films.innerHTML = '';
+      if (wide.matches) {
+        var cols = [document.createElement('div'), document.createElement('div')];
+        cols.forEach(function (c) { c.className = 'films-col'; films.appendChild(c); });
+        cards.forEach(function (card, i) { cols[i % 2].appendChild(card); });
+        films.classList.add('is-columns');
+      } else {
+        cards.forEach(function (card) { films.appendChild(card); });
+        films.classList.remove('is-columns');
+      }
+    };
+    layoutFilms();
+    if (wide.addEventListener) wide.addEventListener('change', layoutFilms);
+    else if (wide.addListener) wide.addListener(layoutFilms);
+  }
+
   // FORM SERVICE PLACEHOLDER
   // Forms marked data-service="pending" are not connected to any email or
   // mailing-list service yet. Until one is picked, stop the submit and say so,
