@@ -1,0 +1,70 @@
+# Uploads the site/ folder to the LIVE site (greatalaskahuntingcompany.com)
+# on InMotion over FTPS. Only files that changed since the last live upload
+# are sent, and nothing else in the live folder is touched or deleted.
+#
+# Runs only by hand ("Run workflow" in the Actions tab, or started for you),
+# and only from main. Pushes to main still go to staging only.
+#
+# Needs three repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER         the same FTP server as staging
+#   LIVE_FTP_USERNAME  the full name of the FTP account for public_html,
+#                      e.g. live@greatalaskahuntingcompany.com
+#   LIVE_FTP_PASSWORD  that account's password
+
+name: Deploy to live
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the FTP secrets are set
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          LIVE_FTP_USERNAME: ${{ secrets.LIVE_FTP_USERNAME }}
+          LIVE_FTP_PASSWORD: ${{ secrets.LIVE_FTP_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$FTP_SERVER" ] || missing="$missing FTP_SERVER"
+          [ -n "$LIVE_FTP_USERNAME" ] || missing="$missing LIVE_FTP_USERNAME"
+          [ -n "$LIVE_FTP_PASSWORD" ] || missing="$missing LIVE_FTP_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Not deployed. Add these repository secrets first:$missing"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v6
+
+      # The live copy uses site/robots.txt as it is, which lets search
+      # engines in. Make sure no staging block slipped into it.
+      - name: Check robots.txt lets search engines in
+        run: |
+          if grep -qiE '^\s*Disallow:\s*/\s*$' site/robots.txt; then
+            echo "::error::site/robots.txt blocks search engines. Fix it before going live."
+            exit 1
+          fi
+
+      - name: Upload changed files
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.LIVE_FTP_USERNAME }}
+          password: ${{ secrets.LIVE_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./site/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            README.md

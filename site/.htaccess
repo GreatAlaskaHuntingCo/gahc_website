@@ -1,3 +1,12 @@
+# Settings for the web server (Apache on InMotion). Used on staging and live.
+
+# Never show a folder's file list.
+Options -Indexes
+
+# Friendly page for missing or retired addresses.
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+
 # Ask browsers and InMotion's server cache to check for a fresh copy of each
 # page, so a new upload shows up right away. Pictures, CSS and JS can still
 # be cached.
@@ -5,4 +14,29 @@
   <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # www goes to the plain address, always over https.
+  RewriteCond %{HTTP_HOST} ^www\.greatalaskahuntingcompany\.com$ [NC]
+  RewriteRule ^ https://greatalaskahuntingcompany.com%{REQUEST_URI} [L,R=301]
+
+  # http goes to https. (Also checks the header InMotion's cache passes on,
+  # so a secure visit is never sent round in a loop.)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Old WordPress addresses.
+  # The WordPress blog feed now points at the podcast feed on Captivate.
+  RewriteRule ^(comments/)?feed/?$ https://feeds.captivate.fm/great-alaska-hunting-podcast/ [L,R=301]
+  # The one old blog post goes to the home page.
+  RewriteRule ^2024/10/04/site-under-construction/?$ / [L,R=301]
+  # WordPress sitemaps go to the new one.
+  RewriteRule ^(wp-sitemap|sitemap_index)\.xml$ /sitemap.xml [L,R=301]
+  # WordPress admin, sign-in and files are gone for good.
+  RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$ - [G]
+  RewriteRule ^(wp-login|xmlrpc|wp-cron|wp-signup|wp-trackback)\.php$ - [G]
 </IfModule>

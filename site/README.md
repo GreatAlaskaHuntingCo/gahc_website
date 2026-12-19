@@ -114,6 +114,7 @@ Cinzel (the header's company name, chosen to echo the logo's lettering).
 
 ## Deploy
 
-A GitHub Action (`.github/workflows/deploy-staging.yml` at the top of the repo) copies these files to InMotion over FTPS,
-first to a staging subdomain, then to the main domain once approved.
-Keep a backup of the WordPress site before the switch.
+Two GitHub Actions at the top of the repo copy these files to InMotion over
+FTPS: `deploy-staging.yml` on every push to `main` (staging subdomain), and
+`deploy-live.yml` only when started by hand (the live site). See the top-level
+README for details.
