@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Open+Sans:wght@300;400;600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=3" defer></script>
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -109,15 +109,16 @@
       </div>
     </section>
 
-    <!-- EMAIL SIGNUP: new section. Not connected to a mailing-list service yet
-         (see README, "Placeholders to fill"). -->
+    <!-- EMAIL SIGNUP: sends to the Kit form "Newsletter site" (id 10358250).
+         With JavaScript it stays on this page; without, Kit shows its own
+         thank-you page. -->
     <section class="card signup" id="signup">
       <h2>Get new episodes by email</h2>
       <p>Sign up and we&rsquo;ll let you know when a new episode drops.</p>
-      <form class="signup-form" action="#" method="post" data-service="pending">
+      <form class="signup-form" action="https://app.kit.com/forms/10358250/subscriptions" method="post" data-service="kit">
         <label class="hp-field" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         <label for="signup-email" class="hp-field">Email address</label>
-        <input id="signup-email" type="email" name="email" placeholder="Your email address" required autocomplete="email">
+        <input id="signup-email" type="email" name="email_address" placeholder="Your email address" required autocomplete="email">
         <button class="btn" type="submit">Sign Up</button>
         <p class="form-note" role="status" style="flex-basis:100%"></p>
       </form>

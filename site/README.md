@@ -84,15 +84,15 @@ seconds on the page before sending, and at most 5 messages per visitor per
 hour.
 
 After changing `assets/js/main.js`, raise the `?v=` number on its `<script>`
-line in all 6 pages so browsers and InMotion's cache load the new copy.
+line in every page (and `404.html`) so browsers and InMotion's cache load the new copy.
 
 ### Email signup
 
-Not connected yet. Pressing Sign Up on Home shows "This form isn't connected
-yet. Please email info@greatalaskahuntingcompany.com for now." To connect it,
-set the form's `action="..."` to the mailing-list service's address and remove
-`data-service="pending"` from the `<form>` tag in `index.html`. Options (free
-plans change often): Kit, MailerLite, Mailchimp.
+Connected to Kit (the form "Newsletter site", id 10358250). The Home page form
+sends the address to `https://app.kit.com/forms/10358250/subscriptions` and
+shows the answer under the button. Without JavaScript, Kit shows its own
+thank-you page. Signups, the confirm email and welcome emails are all set in
+Kit, not here.
 
 ### Analytics
 
