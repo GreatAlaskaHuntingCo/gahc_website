@@ -135,7 +135,12 @@ a { color: var(--navy); }
   text-transform: uppercase;
 }
 .main-nav .header-cta:hover, .main-nav .header-cta:focus-visible { background: var(--yellow-hover); color: var(--navy); }
-.main-nav .header-cta { display: inline-flex; align-items: center; gap: 8px; }
+.main-nav .header-cta { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+/* Narrower desktops: tighten the menu so it stays on one line. */
+@media (max-width: 1200px) and (min-width: 1001px) {
+  .main-nav ul { gap: 20px; }
+  .main-nav .header-cta { margin-left: 8px; padding: 10px 14px; }
+}
 .main-nav .header-cta .cta-icon { width: 17px; height: 17px; flex: none; }
 
 .nav-toggle {
