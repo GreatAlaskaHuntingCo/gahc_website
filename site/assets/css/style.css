@@ -135,6 +135,8 @@ a { color: var(--navy); }
   text-transform: uppercase;
 }
 .main-nav .header-cta:hover, .main-nav .header-cta:focus-visible { background: var(--yellow-hover); color: var(--navy); }
+.main-nav .header-cta { display: inline-flex; align-items: center; gap: 8px; }
+.main-nav .header-cta .cta-icon { width: 17px; height: 17px; flex: none; }
 
 .nav-toggle {
   display: none;
@@ -380,7 +382,8 @@ textarea { min-height: 150px; resize: vertical; }
   .main-nav a { display: block; padding: 16px 24px; font-size: 21px; border-bottom: 0; }
   .main-nav a[aria-current="page"] { border-left: 4px solid var(--yellow); padding-left: 20px; }
   .main-nav li.cta-item { border-bottom: 0; padding: 28px 24px 0; }
-  .main-nav .header-cta { margin-left: 0; display: block; text-align: center; padding: 16px; font-size: 15px; }
+  .main-nav .header-cta { margin-left: 0; display: flex; justify-content: center; padding: 16px; font-size: 15px; }
+  .main-nav .header-cta .cta-icon { width: 20px; height: 20px; }
 }
 
 @media (max-width: 767px) {
