@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Open+Sans:wght@300;400;600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/main.js?v=2" defer></script>
 
   <!-- ANALYTICS PLACEHOLDER
        No tracking is on yet. When you pick a service (for example Plausible,
@@ -68,7 +68,8 @@
         <!-- CONTACT FORM: not connected to a service yet (see README,
              "Placeholders to fill"). Set action="..." to the service address
              and remove data-service="pending" once one is picked. -->
-        <form class="contact-form" action="#" method="post" data-service="pending">
+        <form class="contact-form" id="contact-form" action="send.php" method="post" data-service="mail">
+          <input type="hidden" name="t" value="">
           <label class="hp-field" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="form-field">
             <label for="cf-name">Your name</label>

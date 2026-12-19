@@ -1,4 +1,4 @@
-// Phone menu + form placeholders. No libraries.
+// Phone menu, contact form and form placeholders. No libraries.
 (function () {
   var body = document.body;
   var toggle = document.querySelector('.nav-toggle');
@@ -38,6 +38,44 @@
       if (note) {
         note.textContent = 'This form isn\u2019t connected yet. Please email info@greatalaskahuntingcompany.com for now.';
       }
+    });
+  });
+  // CONTACT FORM
+  // Sends to contact/send.php on our own hosting, which emails info@.
+  // The page stamps when it loaded (a spam check), then sends without leaving
+  // the page and shows the answer under the button.
+  document.querySelectorAll('form[data-service="mail"]').forEach(function (form) {
+    var note = form.querySelector('.form-note');
+    var button = form.querySelector('button[type="submit"]');
+    var stamp = form.querySelector('input[name="t"]');
+    if (stamp) stamp.value = String(Date.now());
+
+    var params = new URLSearchParams(window.location.search);
+    if (note && params.has('sent')) note.textContent = 'Thanks! Your message is on its way. We\u2019ll get back to you soon.';
+    if (note && params.has('error')) note.textContent = 'Sorry, that didn\u2019t send. Please email info@greatalaskahuntingcompany.com instead.';
+
+    if (!window.fetch || !window.FormData) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (button) button.disabled = true;
+      if (note) note.textContent = 'Sending\u2026';
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (note) note.textContent = data.message;
+          if (data.ok) form.reset();
+        })
+        .catch(function () {
+          if (note) note.textContent = 'Sorry, that didn\u2019t send. Please email info@greatalaskahuntingcompany.com instead.';
+        })
+        .then(function () {
+          if (button) button.disabled = false;
+          if (stamp) stamp.value = String(Date.now());
+        });
     });
   });
 })();

@@ -71,26 +71,28 @@ copies so pages load fast.
 To change a picture, save the new one in `assets/img/` with the same file name.
 Photos look sharpest at about twice the size they show on screen.
 
-### Contact form and email signup
+### Contact form
 
-Both forms are built but **not connected** to anything yet. Until they are,
-pressing Submit or Sign Up shows "This form isn't connected yet. Please email
-info@greatalaskahuntingcompany.com for now." Nothing is lost silently.
+Connected (Dec 19, 2026). The Contact page form posts to `contact/send.php`,
+a small PHP script on the InMotion hosting that emails each message to
+info@greatalaskahuntingcompany.com, sent from website@greatalaskahuntingcompany.com
+with the visitor's email as Reply-To, so pressing Reply answers them. No
+outside service. The address is set at the top of `send.php`.
 
-To connect one: set the form's `action="..."` to the service's address and
-remove `data-service="pending"` from the `<form>` tag (`contact/index.html`
-and `index.html`).
+Spam checks, no sign-up needed: a hidden field people never see, at least 3
+seconds on the page before sending, and at most 5 messages per visitor per
+hour.
 
-Contact form options:
-- **Small PHP mail script on InMotion**: free, no outside company, mail goes
-  straight to info@. Needs a little code added to the site.
-- **Formspree** or **Web3Forms**: free tiers, paste one address into the form,
-  messages arrive by email, spam filtering included.
+After changing `assets/js/main.js`, raise the `?v=` number on its `<script>`
+line in all 6 pages so browsers and InMotion's cache load the new copy.
 
-Email signup options (free plans change often, so check current limits):
-- **MailerLite**: has a free plan for small lists.
-- **Kit** (formerly ConvertKit): has a free plan, made for creators and podcasts.
-- **Mailchimp**: best known; its free plan is small.
+### Email signup
+
+Not connected yet. Pressing Sign Up on Home shows "This form isn't connected
+yet. Please email info@greatalaskahuntingcompany.com for now." To connect it,
+set the form's `action="..."` to the mailing-list service's address and remove
+`data-service="pending"` from the `<form>` tag in `index.html`. Options (free
+plans change often): Kit, MailerLite, Mailchimp.
 
 ### Analytics
 
