@@ -88,7 +88,8 @@ line in all 6 pages so browsers and InMotion's cache load the new copy.
 
 ### Email signup
 
-Not connected yet. Pressing Sign Up on Home shows "This form isn't connected
+Hidden for now: the whole section is commented out in `index.html` until a
+mailing-list service is set up. Once it's back but before it's connected, pressing Sign Up on Home shows "This form isn't connected
 yet. Please email info@greatalaskahuntingcompany.com for now." To connect it,
 set the form's `action="..."` to the mailing-list service's address and remove
 `data-service="pending"` from the `<form>` tag in `index.html`. Options (free
