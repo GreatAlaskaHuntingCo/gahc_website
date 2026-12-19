@@ -1,0 +1,117 @@
+# The Great Alaska Hunting Company website
+
+Plain HTML and CSS (plus a few lines of JavaScript for the phone menu).
+No build step: upload the files as they are to the web host (InMotion) and it works.
+
+Pages keep the same addresses as the old WordPress site, so links and search
+results keep working:
+
+| Page | Address | File |
+|---|---|---|
+| Home | `/` | `index.html` |
+| Podcast | `/podcast/` | `podcast/index.html` |
+| About | `/about/` | `about/index.html` |
+| Merch | `/merch/` | `merch/index.html` |
+| Films | `/films/` | `films/index.html` |
+| Contact | `/contact/` | `contact/index.html` |
+
+Other files: `assets/css/style.css` (all styling), `assets/js/main.js`
+(phone menu and form placeholders), `assets/img/` (pictures),
+`sitemap.xml` and `robots.txt` (for search engines).
+
+The header and footer are written out in each of the 5 pages. If you change
+one, change all 5.
+
+## Adding a film to the Films page
+
+The Films page lists hunt films only (no podcast episodes, gear or camping
+videos). Each film is one `<article class="film-card">` block in
+`films/index.html`, marked with a `<!-- FILM: ... -->` comment.
+
+1. Copy one whole FILM block and paste it at the top of the list (newest first).
+2. Change the video ID in all three places. The ID is the part after
+   `watch?v=` in the YouTube address, for example `h_E8lADbbpo`.
+3. Change the title, length, date and description.
+
+The thumbnail comes from YouTube automatically (`i.ytimg.com/vi/<ID>/hqdefault.jpg`),
+so there's no picture to upload.
+
+## Preview on your computer
+
+Open `index.html` in a browser. Links between pages work best through a small
+local server, for example from this folder: `npx serve .` then open the
+address it prints.
+
+## Placeholders to fill
+
+### Pictures
+
+All placeholders are filled (Dec 19, 2026) with Moriah's files from Google
+Drive ("GAHC Website Files" > "Pictures and assets"). Full-size originals are
+kept outside the site in `gahc-website/assets/drive/`; the site uses smaller
+copies so pages load fast.
+
+| File in `assets/img/` | What it is | Made from |
+|---|---|---|
+| `logo-header.png` | Header logo (map + bear) | `Asset-2.png` |
+| `logo-footer.png` | Footer logo (map + bear + name) | `Asset-1.png` |
+| `favicon.png` | Browser tab icon | `Asset-2.png` on a square |
+| `podcast-cover.jpg` | Podcast cover art, 600 px | `3D-Logo-mockup-...-1500px.png` |
+| `studio.jpg` | Podcast studio photo, 1400 px | `Still-2024-12-28-160434_1.1.1.png` |
+| `host-dalton.jpg` | Dalton's photo, 1000 px | `20240812_141143-...jpg` |
+| `host-moe.jpg` | Moe's photo, 1000 px | `edd49cc2-...jpg` |
+| `partner-initial-ascent.svg` | Initial Ascent logo (orange) | `IA LOGO.svg` |
+| `partner-hammer-bullets.webp` | Hammer Bullets logo | `Hammer Logo.webp` |
+| `platform-rss.png` | RSS logo | `rss_logo_icon_169778.png` |
+| `platform-spotify.png` | Spotify logo | `Spotify_Full_Logo_RGB_Green.png` |
+| `platform-youtube.png` | YouTube logo | `yt_logo_rgb_light.png` |
+| `platform-apple-podcasts.png` | Apple Podcasts badge | `standard-black.png` |
+| `background.jpg`, `background-phone.jpg`, `og-image.jpg` | Sheep camp photo | her sheep camp photo |
+
+To change a picture, save the new one in `assets/img/` with the same file name.
+Photos look sharpest at about twice the size they show on screen.
+
+### Contact form and email signup
+
+Both forms are built but **not connected** to anything yet. Until they are,
+pressing Submit or Sign Up shows "This form isn't connected yet. Please email
+info@greatalaskahuntingcompany.com for now." Nothing is lost silently.
+
+To connect one: set the form's `action="..."` to the service's address and
+remove `data-service="pending"` from the `<form>` tag (`contact/index.html`
+and `index.html`).
+
+Contact form options:
+- **Small PHP mail script on InMotion**: free, no outside company, mail goes
+  straight to info@. Needs a little code added to the site.
+- **Formspree** or **Web3Forms**: free tiers, paste one address into the form,
+  messages arrive by email, spam filtering included.
+
+Email signup options (free plans change often, so check current limits):
+- **MailerLite**: has a free plan for small lists.
+- **Kit** (formerly ConvertKit): has a free plan, made for creators and podcasts.
+- **Mailchimp**: best known; its free plan is small.
+
+### Analytics
+
+None is on. Each page has an `ANALYTICS PLACEHOLDER` comment in its `<head>`
+where a service's snippet goes (for example Plausible, Fathom, Cloudflare Web
+Analytics or Google Analytics).
+
+## Style rule: drop shadows
+
+The site uses drop shadows throughout, like the old site. Every card, photo,
+button and round icon gets one. Use the shadow settings at the end of
+`assets/css/style.css` (`--shadow-card`, `--shadow-image`, `--shadow-button`)
+for anything new, so new pages keep the same look.
+
+## Fonts
+
+Loaded from Google Fonts: Source Sans 3 (headings), Open Sans (text) and
+Cinzel (the header's company name, chosen to echo the logo's lettering).
+
+## Deploy
+
+A GitHub Action (`.github/workflows/deploy-staging.yml` at the top of the repo) copies these files to InMotion over FTPS,
+first to a staging subdomain, then to the main domain once approved.
+Keep a backup of the WordPress site before the switch.

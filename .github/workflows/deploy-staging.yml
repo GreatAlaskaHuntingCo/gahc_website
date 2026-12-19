@@ -1,0 +1,48 @@
+# Uploads the site/ folder to the staging subdomain on InMotion over FTPS
+# (FTP with encryption). Only files that changed since the last upload are sent.
+#
+# Runs on every push to main, or by hand from the Actions tab ("Run workflow").
+#
+# Needs three repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    the FTP server name from cPanel, e.g. ftp.greatalaskahuntingcompany.com
+#   FTP_USERNAME  the full FTP account name, e.g. deploy@greatalaskahuntingcompany.com
+#   FTP_PASSWORD  that account's password
+#
+# The FTP account's home folder must be the staging subdomain's folder, so this
+# can never write to the live site.
+
+name: Deploy to staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      # Keep search engines off the staging copy. The real robots.txt in site/
+      # is used when the site goes live.
+      - name: Block search engines on staging
+        run: printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
+
+      - name: Upload changed files
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./site/
+          server-dir: ./
