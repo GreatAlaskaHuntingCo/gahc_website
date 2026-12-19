@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Width check</title>
+<style>body{font:14px monospace;margin:10px} iframe{border:1px solid #888;display:block;margin:8px 0}</style></head>
+<body><h1>Width check</h1><pre id="out">running...</pre><div id="frames"></div>
+<script>
+var pages=['','podcast/','films/','about/','merch/','contact/','404.html'];
+var widths=[320,360,375,390,412,480,600,768,1001,1100,1280];
+var jobs=[];pages.forEach(function(p){widths.forEach(function(w){jobs.push([p,w]);});});
+var out=document.getElementById('out'),lines=[],box=document.getElementById('frames');
+function next(){
+  var j=jobs.shift(); if(!j){out.textContent=(lines.length?lines.join('\n'):'')+'\nDONE '+(lines.filter(function(l){return l.indexOf('OVERFLOW')===0}).length)+' problems';return;}
+  var f=document.createElement('iframe');f.style.width=j[1]+'px';f.style.height='900px';
+  f.onload=function(){setTimeout(function(){
+    var d=f.contentDocument,W=d.documentElement.clientWidth,bad=[];
+    if(d.documentElement.scrollWidth>W)bad.push('page scrollWidth '+d.documentElement.scrollWidth+'>'+W);
+    d.querySelectorAll('main *, header *, footer *').forEach(function(el){
+      var r=el.getBoundingClientRect(); if(r.width===0)return;
+      var cs=getComputedStyle(el); if(cs.position==='fixed'||el.closest('.main-nav')&&W<=1000)return;
+      if(r.right>W+0.5||r.left<-0.5){bad.push((el.tagName+'.'+el.className).slice(0,40)+' '+Math.round(r.left)+'..'+Math.round(r.right));}
+      var card=el.parentElement&&el.closest('.card');
+      if(card&&card!==el){var c=card.getBoundingClientRect(); if(r.right>c.right+0.5) bad.push('outside card: '+(el.tagName+'.'+el.className).slice(0,40)+' '+Math.round(r.right)+'>'+Math.round(c.right));}
+    });
+    lines.push((bad.length?'OVERFLOW ':'ok ')+(j[0]||'home')+' @'+j[1]+(bad.length?': '+bad.slice(0,4).join(' | '):''));
+    out.textContent=lines.join('\n');box.removeChild(f);next();},700);};
+  f.src='/'+j[0];box.appendChild(f);
+}
+next();
+</script></body></html>
