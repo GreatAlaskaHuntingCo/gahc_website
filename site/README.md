@@ -99,9 +99,9 @@ plans change often): Kit, MailerLite, Mailchimp.
 
 ### Analytics
 
-None is on. Each page has an `ANALYTICS PLACEHOLDER` comment in its `<head>`
-where a service's snippet goes (for example Plausible, Fathom, Cloudflare Web
-Analytics or Google Analytics).
+Cloudflare Web Analytics (free, no cookies, no banner needed). Its snippet sits
+at the end of every page's `<head>`; copy it into any new page. Visitor numbers
+show in the Cloudflare dashboard under Web Analytics.
 
 ## Style rule: drop shadows
 
