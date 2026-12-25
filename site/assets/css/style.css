@@ -526,3 +526,20 @@ img, iframe, video, svg, input, textarea, select { max-width: 100%; }
   .scroll-hint { transition: none; }
   .scroll-hint svg { animation: none; }
 }
+
+/* ---------- Affiliate disclosure and other plain text pages ---------- */
+.legal-card { max-width: 860px; margin: 0 auto; }
+.legal-card h1 { font-size: 48px; font-weight: 700; margin-bottom: 4px; }
+.legal-card h2 { font-size: 28px; font-weight: 600; margin: 32px 0 8px; }
+.legal-card p { font-size: 16px; line-height: 1.7; margin: 0 0 14px; }
+.legal-card .legal-date { font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; margin-bottom: 24px; }
+.legal-card a { color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+.footer-legal::before { content: "\00B7"; margin: 0 10px; }
+.footer-legal a { color: var(--yellow); text-decoration: none; }
+.footer-legal a:hover { color: var(--yellow-hover); }
+@media (max-width: 600px) {
+  .legal-card h1 { font-size: clamp(30px, 8vw, 42px); }
+  .legal-card h2 { font-size: 24px; }
+  .footer-legal { display: block; margin-top: 8px; }
+  .footer-legal::before { content: none; }
+}

@@ -14,6 +14,7 @@ results keep working:
 | Merch | `/merch/` | `merch/index.html` |
 | Films | `/films/` | `films/index.html` |
 | Contact | `/contact/` | `contact/index.html` |
+| Affiliate Disclosure | `/affiliate-disclosure/` | `affiliate-disclosure/index.html` (linked in every footer, next to the copyright) |
 
 Other files: `assets/css/style.css` (all styling), `assets/js/main.js`
 (phone menu and form placeholders), `assets/img/` (pictures),
