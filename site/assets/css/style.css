@@ -321,10 +321,23 @@ textarea { min-height: 150px; resize: vertical; }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: #000;
+  position: relative;
+  background: rgba(0, 0, 0, 0.82); /* same see-through black as the header */
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: #fff;
   text-align: center;
   padding: 64px 20px 34px;
+}
+/* Short fade from the photo into the footer's black, in place of a hard top edge */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 100%;
+  height: 70px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.82));
+  pointer-events: none;
 }
 .footer-logo { width: 300px; margin: 0 auto 50px; }
 .footer-nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 48px; }
